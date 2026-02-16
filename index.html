@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Mockup Preview</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="primary-svg">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <h1>Mockup Preview</h1>
+        </div>
+        <p class="subtitle">Enter a website URL to see how it looks on different devices</p>
+        <div class="controls">
+            <div class="input-group">
+                <label for="desktopUrlInput">Desktop URL</label>
+                <input type="url" id="desktopUrlInput" placeholder="Desktop Figma/URL"
+                    value="https://embed.figma.com/proto/5zHHdSa2uijMPeUczpD8ez/GAF?page-id=2054%3A270&node-id=3313-918&viewport=2031%2C-2343%2C0.28&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2454%3A1950&embed-host=share">
+            </div>
+            <div class="input-group">
+                <label for="mobileUrlInput">Mobile URL</label>
+                <input type="url" id="mobileUrlInput" placeholder="Mobile Figma/URL"
+                    value="https://embed.figma.com/proto/5zHHdSa2uijMPeUczpD8ez/GAF?page-id=2054%3A270&node-id=3313-918&viewport=2031%2C-2343%2C0.28&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2454%3A1950&embed-host=share">
+            </div>
+            <button id="previewBtn">Update All</button>
+            <button id="shareBtn" class="secondary-btn">Share Preview</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Desktop Mockup -->
+        <div>
+            <div class="desktop-wrapper">
+                <div class="desktop device">
+                    <div class="browser-bar">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="address-bar"></div>
+                    </div>
+                    <div class="screen">
+                        <iframe id="desktopFrame"
+                            src="https://embed.figma.com/proto/5zHHdSa2uijMPeUczpD8ez/GAF?page-id=2054%3A270&node-id=3313-918&viewport=2031%2C-2343%2C0.28&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2454%3A1950&embed-host=share"></iframe>
+                    </div>
+                </div>
+                <div class="stand"></div>
+                <div class="base"></div>
+            </div>
+            <div class="label">PC MONITOR <span>1920 x 1080 (Scaled)</span></div>
+        </div>
+
+        <!-- Mobile Mockup -->
+        <div class="device-container">
+            <div class="mobile device" id="mobileDevice">
+                <div class="status-bar">
+                    <div class="time">9:41</div>
+                    <div class="right">
+                        <span>📶</span>
+                        <span>📶</span>
+                        <span>🔋</span>
+                    </div>
+                </div>
+                <div class="notch"></div>
+                <div class="power-btn"></div>
+                <div class="volume-btns"></div>
+                <div class="screen">
+                    <iframe id="mobileFrame"
+                        src="https://embed.figma.com/proto/5zHHdSa2uijMPeUczpD8ez/GAF?page-id=2054%3A270&node-id=3313-918&viewport=2031%2C-2343%2C0.28&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2454%3A1950&embed-host=share"></iframe>
+                </div>
+            </div>
+            <div class="label">IPHONE 13 <span>375 x 812</span></div>
+        </div>
+    </main>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Share Preview</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Copy the link below to share this preview:</p>
+                <div class="share-input-group">
+                    <input type="text" id="shareUrlInput" readonly>
+                    <button id="copyShareUrl">Copy Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
